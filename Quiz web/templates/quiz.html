@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Python Quiz Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🧠 Python Quiz Game</h1>
+
+    <form action="/submit" method="POST">
+        {% for q_index in range(questions|length) %}
+            {% set q = questions[q_index] %}
+            <div class="question">
+                <p><strong>Q{{ q_index + 1 }}. {{ q['question'] }}</strong></p>
+
+                {% for opt in q['options'] %}
+                    <label>
+                        <input type="radio" name="q{{ q_index }}" value="{{ opt }}" required>
+                        {{ opt }}
+                    </label><br>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Quiz</button>
+    </form>
+</body>
+</html>

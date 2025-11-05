@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Quiz Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>🎉 Quiz Completed!</h1>
+    <div class="result">
+        <h2>Your Score: {{ score }} / {{ total }}</h2>
+
+        {% if score == total %}
+            <p class="perfect">Perfect Score! 🏆</p>
+        {% elif score >= total / 2 %}
+            <p class="good">Good job! 👍 Keep practicing!</p>
+        {% else %}
+            <p class="try">Keep learning and try again! 💪</p>
+        {% endif %}
+
+        <a href="/">Play Again</a>
+    </div>
+</body>
+</html>
